@@ -1,0 +1,16 @@
+{
+  "name": "Toilet Fairy",
+  "short_name": "ToiletFairy",
+  "description": "本地移动端拉屎记录和统计工具",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f8f3ea",
+  "theme_color": "#147b73",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

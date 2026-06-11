@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f8f3ea" />
+    <title>Toilet Fairy</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-topbar">
+        <div>
+          <p class="eyebrow">Toilet Fairy</p>
+          <h1>拉屎日记</h1>
+        </div>
+        <button class="icon-btn" id="soundToggle" type="button" aria-label="声音提醒开启">
+          <span aria-hidden="true">🔔</span>
+        </button>
+      </header>
+
+      <main>
+        <section class="view is-active" id="viewTimer" aria-labelledby="timerTitle">
+          <div class="hero">
+            <img src="assets/toilet-fairy-hero.png" alt="Toilet Fairy illustration" />
+          </div>
+
+          <section class="timer-panel">
+            <div class="timer-ring" id="timerRing">
+              <div>
+                <p id="sessionState">准备就绪</p>
+                <strong id="timerDisplay">00:00</strong>
+              </div>
+            </div>
+            <div class="timer-actions">
+              <button class="primary-btn" id="startBtn" type="button">开始拉屎</button>
+              <button class="danger-btn" id="stopBtn" type="button" disabled>结束</button>
+            </div>
+            <div class="overdue" id="overdueBanner" hidden>
+              <span>时间偏久</span>
+              <strong>起来活动一下</strong>
+            </div>
+          </section>
+
+          <section class="quick-stats" aria-label="今日概览">
+            <article>
+              <span>今日次数</span>
+              <strong id="todayCount">0</strong>
+            </article>
+            <article>
+              <span>平均用时</span>
+              <strong id="avgDuration">0m</strong>
+            </article>
+            <article>
+              <span>连续记录</span>
+              <strong id="streakDays">0天</strong>
+            </article>
+          </section>
+        </section>
+
+        <section class="view" id="viewStats" aria-labelledby="statsTitle">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Insights</p>
+              <h2 id="statsTitle">统计</h2>
+            </div>
+            <select id="rangeSelect" aria-label="统计范围">
+              <option value="7">近 7 天</option>
+              <option value="30" selected>近 30 天</option>
+              <option value="90">近 90 天</option>
+              <option value="365">近 1 年</option>
+            </select>
+          </div>
+
+          <section class="metric-grid" aria-label="统计摘要">
+            <article>
+              <span>总次数</span>
+              <strong id="totalCount">0</strong>
+            </article>
+            <article>
+              <span>总时长</span>
+              <strong id="totalDuration">0m</strong>
+            </article>
+            <article>
+              <span>最长</span>
+              <strong id="longestDuration">0m</strong>
+            </article>
+            <article>
+              <span>常见形态</span>
+              <strong id="topShape">-</strong>
+            </article>
+          </section>
+
+          <section class="chart-stack">
+            <article class="chart-card">
+              <div class="card-title">
+                <h3>每日次数</h3>
+                <span id="dailyChartCaption">-</span>
+              </div>
+              <canvas id="dailyChart" width="640" height="220"></canvas>
+            </article>
+            <article class="chart-card">
+              <div class="card-title">
+                <h3>形态分布</h3>
+                <span id="shapeChartCaption">-</span>
+              </div>
+              <canvas id="shapeChart" width="640" height="220"></canvas>
+            </article>
+            <article class="chart-card">
+              <div class="card-title">
+                <h3>颜色分布</h3>
+                <span id="colorChartCaption">-</span>
+              </div>
+              <canvas id="colorChart" width="640" height="220"></canvas>
+            </article>
+          </section>
+        </section>
+
+        <section class="view" id="viewHistory" aria-labelledby="historyTitle">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Logs</p>
+              <h2 id="historyTitle">记录</h2>
+            </div>
+            <button class="ghost-btn" id="clearDataBtn" type="button">清空</button>
+          </div>
+          <div class="history-list" id="historyList"></div>
+        </section>
+
+        <section class="view" id="viewExport" aria-labelledby="exportTitle">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Export</p>
+              <h2 id="exportTitle">导出</h2>
+            </div>
+          </div>
+          <section class="export-panel">
+            <div class="export-symbol" aria-hidden="true">↧</div>
+            <h3>表格和分析图表</h3>
+            <p>本地生成文件，数据不会上传。</p>
+            <div class="export-actions">
+              <button class="primary-btn" id="exportReportBtn" type="button">导出 HTML 报告</button>
+              <button class="ghost-btn" id="exportCsvBtn" type="button">导出 CSV</button>
+            </div>
+          </section>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="主导航">
+        <button class="nav-btn is-active" data-view="Timer" type="button" aria-label="计时">
+          <span aria-hidden="true">⏱</span>
+          <b>计时</b>
+        </button>
+        <button class="nav-btn" data-view="Stats" type="button" aria-label="统计">
+          <span aria-hidden="true">▥</span>
+          <b>统计</b>
+        </button>
+        <button class="nav-btn" data-view="History" type="button" aria-label="记录">
+          <span aria-hidden="true">≡</span>
+          <b>记录</b>
+        </button>
+        <button class="nav-btn" data-view="Export" type="button" aria-label="导出">
+          <span aria-hidden="true">⇩</span>
+          <b>导出</b>
+        </button>
+      </nav>
+    </div>
+
+    <dialog id="recordDialog">
+      <form method="dialog" id="recordForm" class="record-form">
+        <div class="dialog-head">
+          <div>
+            <p class="eyebrow">Finish</p>
+            <h2>这次拉得怎么样</h2>
+          </div>
+          <button class="icon-btn" value="cancel" type="submit" aria-label="关闭">
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+
+        <fieldset>
+          <legend>屎量</legend>
+          <div class="segmented">
+            <label><input type="radio" name="amount" value="少量" required />少</label>
+            <label><input type="radio" name="amount" value="适中" checked />中</label>
+            <label><input type="radio" name="amount" value="很多" />多</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>形态</legend>
+          <select name="shape" required>
+            <option value="1 硬球状">1 硬球状</option>
+            <option value="2 香肠块状">2 香肠块状</option>
+            <option value="3 裂纹香肠">3 裂纹香肠</option>
+            <option value="4 光滑柔软" selected>4 光滑柔软</option>
+            <option value="5 软块状">5 软块状</option>
+            <option value="6 糊状">6 糊状</option>
+            <option value="7 水样">7 水样</option>
+          </select>
+        </fieldset>
+
+        <fieldset>
+          <legend>颜色</legend>
+          <div class="color-grid">
+            <label style="--swatch:#8b5a2b"><input type="radio" name="color" value="棕色" checked />棕色</label>
+            <label style="--swatch:#b7791f"><input type="radio" name="color" value="浅棕" />浅棕</label>
+            <label style="--swatch:#4d3a24"><input type="radio" name="color" value="深棕" />深棕</label>
+            <label style="--swatch:#46663a"><input type="radio" name="color" value="偏绿" />偏绿</label>
+            <label style="--swatch:#d9b86f"><input type="radio" name="color" value="偏黄" />偏黄</label>
+            <label style="--swatch:#333333"><input type="radio" name="color" value="偏黑" />偏黑</label>
+            <label style="--swatch:#b94040"><input type="radio" name="color" value="偏红" />偏红</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>体感</legend>
+          <div class="form-row">
+            <label>
+              顺畅度
+              <input name="comfort" type="range" min="1" max="5" value="4" />
+            </label>
+            <label>
+              急迫感
+              <input name="urgency" type="range" min="1" max="5" value="2" />
+            </label>
+          </div>
+        </fieldset>
+
+        <label class="notes-label">
+          备注
+          <textarea name="notes" rows="3" placeholder="饮食、肚子感受、特殊情况"></textarea>
+        </label>
+
+        <menu class="dialog-actions">
+          <button class="ghost-btn" value="cancel" type="submit">取消</button>
+          <button class="primary-btn" id="saveRecordBtn" value="default" type="submit">保存</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <script src="app.js" defer></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("sw.js").catch(() => {});
+        });
+      }
+    </script>
+  </body>
+</html>
