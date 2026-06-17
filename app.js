@@ -261,7 +261,7 @@ function renderStats() {
   els.topShape.textContent = topEntry(shapeCounts)?.[0]?.replace(/^\d\s/, "") ?? "-";
 
   drawDailyChart(records, days);
-  drawBarChart(els.shapeChart, shapeCounts, ["#147b73", "#71c9b7", "#f3c75f", "#ef6f61", "#5b5278", "#8a9a5b", "#d39a75"]);
+  drawBarChart(els.shapeChart, shapeCounts, ["#b7f4de", "#d7fff0", "#f3c75f", "#ffd2c8", "#c8c0f1", "#d9eba3", "#ffc49f"]);
   drawBarChart(els.colorChart, countBy(records, (record) => record.color), Object.values(colorMap));
   els.dailyChartCaption.textContent = records.length ? `${days}天内 ${records.length} 次` : "暂无数据";
   els.shapeChartCaption.textContent = topEntry(shapeCounts)?.[0] ?? "暂无数据";
@@ -309,7 +309,7 @@ function drawLineChart(ctx, canvas, labels, values) {
   const chartHeight = height - pad * 2;
   const max = Math.max(1, ...values);
 
-  ctx.strokeStyle = "rgba(24,35,33,.12)";
+  ctx.strokeStyle = "rgba(248,255,249,.16)";
   ctx.lineWidth = 1;
   for (let i = 0; i <= 4; i += 1) {
     const y = pad + (chartHeight / 4) * i;
@@ -319,7 +319,7 @@ function drawLineChart(ctx, canvas, labels, values) {
     ctx.stroke();
   }
 
-  ctx.strokeStyle = "#147b73";
+  ctx.strokeStyle = "#b7f4de";
   ctx.lineWidth = 4;
   ctx.lineJoin = "round";
   ctx.beginPath();
@@ -334,16 +334,16 @@ function drawLineChart(ctx, canvas, labels, values) {
   values.forEach((value, index) => {
     const x = pad + (chartWidth / Math.max(1, values.length - 1)) * index;
     const y = height - pad - (value / max) * chartHeight;
-    ctx.fillStyle = "#fffdf8";
+    ctx.fillStyle = "rgba(11,27,24,.92)";
     ctx.beginPath();
     ctx.arc(x, y, 7, 0, Math.PI * 2);
     ctx.fill();
-    ctx.strokeStyle = "#147b73";
+    ctx.strokeStyle = "#b7f4de";
     ctx.lineWidth = 3;
     ctx.stroke();
   });
 
-  ctx.fillStyle = "#71807a";
+  ctx.fillStyle = "rgba(248,255,249,.64)";
   ctx.font = "700 18px system-ui";
   ctx.textAlign = "center";
   labels.forEach((label, index) => {
@@ -361,7 +361,7 @@ function drawBarChart(canvas, counts, palette) {
   drawCanvasBase(ctx, width, height);
 
   if (!entries.length) {
-    ctx.fillStyle = "#71807a";
+    ctx.fillStyle = "rgba(248,255,249,.64)";
     ctx.font = "800 22px system-ui";
     ctx.textAlign = "center";
     ctx.fillText("暂无数据", width / 2, height / 2);
@@ -381,21 +381,21 @@ function drawBarChart(canvas, counts, palette) {
     roundRect(ctx, x, y, barWidth, barHeight, 8);
     ctx.fill();
 
-    ctx.fillStyle = "#182321";
+    ctx.fillStyle = "#f8fff9";
     ctx.font = "900 20px system-ui";
     ctx.textAlign = "center";
     ctx.fillText(String(value), x + barWidth / 2, y - 8);
 
-    ctx.fillStyle = "#71807a";
+    ctx.fillStyle = "rgba(248,255,249,.64)";
     ctx.font = "700 16px system-ui";
     ctx.fillText(shortLabel(label), x + barWidth / 2, height - 18);
   });
 }
 
 function drawCanvasBase(ctx, width, height) {
-  ctx.fillStyle = "#fffdf8";
+  ctx.fillStyle = "rgba(255,255,255,.06)";
   ctx.fillRect(0, 0, width, height);
-  ctx.strokeStyle = "rgba(24,35,33,.08)";
+  ctx.strokeStyle = "rgba(255,255,255,.12)";
   ctx.lineWidth = 2;
   ctx.strokeRect(1, 1, width - 2, height - 2);
 }
@@ -548,7 +548,7 @@ function updateTimerIdle() {
 
 function updateSoundButton() {
   els.soundToggle.setAttribute("aria-label", state.audioEnabled ? "声音提醒开启" : "声音提醒关闭");
-  els.soundToggle.querySelector("span").textContent = state.audioEnabled ? "🔔" : "🔕";
+  els.soundToggle.querySelector("span").textContent = state.audioEnabled ? "♪" : "×";
 }
 
 function clearTimers() {

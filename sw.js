@@ -1,4 +1,4 @@
-const CACHE_NAME = "toilet-fairy-v3";
+const CACHE_NAME = "toilet-fairy-v4";
 const APP_ASSETS = [
   "./",
   "./index.html",
@@ -7,6 +7,7 @@ const APP_ASSETS = [
   "./manifest.webmanifest",
   "./assets/icon.svg",
   "./assets/toilet-fairy-hero.png",
+  "./assets/glass-bg.png",
 ];
 
 self.addEventListener("install", (event) => {

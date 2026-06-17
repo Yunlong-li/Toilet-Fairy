@@ -1,0 +1,15 @@
+{
+  "name": "Toilet Fairy",
+  "short_name": "Toilet Fairy",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#edf7f2",
+  "theme_color": "#edf7f2",
+  "icons": [
+    {
+      "src": "/assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

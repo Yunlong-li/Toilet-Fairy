@@ -1,0 +1,40 @@
+CREATE DATABASE IF NOT EXISTS toilet_fairy
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE toilet_fairy;
+
+CREATE TABLE IF NOT EXISTS users (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  email VARCHAR(190) NOT NULL,
+  password_hash VARCHAR(255) NOT NULL,
+  display_name VARCHAR(60) NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uk_users_email (email)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS bowel_records (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  user_id BIGINT UNSIGNED NOT NULL,
+  started_at DATETIME(3) NOT NULL,
+  ended_at DATETIME(3) NOT NULL,
+  duration_ms INT UNSIGNED NOT NULL,
+  amount VARCHAR(30) NOT NULL,
+  shape VARCHAR(80) NOT NULL,
+  color VARCHAR(30) NOT NULL,
+  comfort TINYINT UNSIGNED NOT NULL,
+  urgency TINYINT UNSIGNED NOT NULL,
+  notes TEXT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  KEY idx_bowel_records_user_started (user_id, started_at DESC),
+  CONSTRAINT fk_bowel_records_user
+    FOREIGN KEY (user_id) REFERENCES users (id)
+    ON DELETE CASCADE,
+  CONSTRAINT chk_bowel_records_comfort CHECK (comfort BETWEEN 1 AND 5),
+  CONSTRAINT chk_bowel_records_urgency CHECK (urgency BETWEEN 1 AND 5),
+  CONSTRAINT chk_bowel_records_duration CHECK (duration_ms >= 0)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

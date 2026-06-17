@@ -1,1 +1,6 @@
 server.*.log
+.codegraph/
+node_modules/
+dist/
+.env
+*.local

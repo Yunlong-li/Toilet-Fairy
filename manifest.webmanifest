@@ -4,8 +4,8 @@
   "description": "本地移动端拉屎记录和统计工具",
   "start_url": ".",
   "display": "standalone",
-  "background_color": "#f8f3ea",
-  "theme_color": "#147b73",
+  "background_color": "#0b1b18",
+  "theme_color": "#0b1b18",
   "icons": [
     {
       "src": "assets/icon.svg",

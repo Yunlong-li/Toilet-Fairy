@@ -1,0 +1,21 @@
+{
+  "name": "toilet-fairy-fullstack",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Toilet Fairy full-stack app with React, Express and MySQL.",
+  "scripts": {
+    "dev": "concurrently \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:client": "npm --workspace client run dev",
+    "dev:server": "npm --workspace server run dev",
+    "build": "npm --workspace client run build",
+    "start": "npm --workspace server start",
+    "lint": "npm --workspace client run lint"
+  },
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
